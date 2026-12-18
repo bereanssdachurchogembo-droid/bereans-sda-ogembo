@@ -64,7 +64,7 @@
           <div class="footer-brand"><a class="brand brand--footer" href="index.html"><img src="assets/church-emblem.svg" width="48" height="48" alt=""><span><strong>Bereans</strong><small>SDA Church Ogembo</small></span></a><p>A welcoming church family seeking to know Christ and make Him known in Ogembo, Kenya.</p><a class="footer-scripture" href="about.html#beliefs">“They examined the Scriptures every day.” <span>Acts 17:11</span></a></div>
           <div class="footer-links"><h2>Explore</h2><a href="about.html">About us</a><a href="pastor.html">Our pastor</a><a href="services.html">Services</a><a href="ministries.html">Ministries</a></div>
           <div class="footer-links"><h2>Connect</h2><a href="sermons.html">Sermons & live</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="contact.html#prayer-name">Prayer request</a></div>
-          <div class="footer-contact"><h2>Join us</h2><p>Ogembo, Kenya</p><p data-footer-phone>Contact details to be confirmed</p><a href="contact.html">Plan your visit <span aria-hidden="true">→</span></a><a href="giving.html">Giving</a></div>
+          <div class="footer-contact"><h2>Join us</h2><p>Ogembo, Kenya</p><p data-footer-phone hidden></p><a data-footer-email href="mailto:${config.contact?.email || ""}"${config.contact?.email ? "" : " hidden"}>${config.contact?.email || ""}</a><a data-youtube-channel href="${config.youtube?.channelUrl || "https://youtube.com/@bereanssdachurchogembo"}" target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true">↗</span></a><a href="contact.html">Plan your visit <span aria-hidden="true">→</span></a><a href="giving.html">Giving</a></div>
         </div>
         <div class="footer-bottom"><div class="wrap"><span>© ${new Date().getFullYear()} Bereans SDA Church Ogembo</span><span>Seventh-day Adventist Christian Church · Ogembo, Kenya</span></div></div>
       </footer>`;
@@ -82,9 +82,26 @@
     });
 
     const phone = config.contact?.phone;
-    setText('[data-contact="phone"]', phone, "Official phone number to be added");
     setText('[data-contact="email"]', config.contact?.email, "Official email address to be added");
-    setText("[data-footer-phone]", phone, "Contact details to be confirmed");
+    setText("[data-footer-phone]", phone, "");
+    document.querySelectorAll("[data-contact-phone]").forEach((section) => {
+      section.hidden = !phone;
+    });
+    document.querySelectorAll("[data-footer-phone]").forEach((section) => {
+      section.hidden = !phone;
+    });
+    document.querySelectorAll("[data-contact-whatsapp]").forEach((section) => {
+      section.hidden = !config.contact?.whatsapp;
+    });
+    document.querySelectorAll("[data-contact-email-link], [data-footer-email]").forEach((link) => {
+      if (config.contact?.email) {
+        link.href = `mailto:${config.contact.email}`;
+        link.textContent = config.contact.email;
+        link.hidden = false;
+      } else {
+        link.hidden = true;
+      }
+    });
 
     if (config.contact?.email) {
       document.querySelectorAll('[data-contact="email"]').forEach((element) => {
@@ -105,7 +122,7 @@
 
     const mapsQuery = encodeURIComponent(config.mapsQuery || "Ogembo, Kenya");
     document.querySelectorAll("[data-maps]").forEach((link) => {
-      link.href = `https://maps.google.com/?q=${mapsQuery}`;
+      link.href = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
     });
     const map = document.querySelector(".map-frame iframe");
     if (map) map.src = `https://maps.google.com/maps?q=${mapsQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
@@ -124,24 +141,12 @@
 
     const channelUrl = config.youtube?.channelUrl;
     document.querySelectorAll("[data-youtube-channel]").forEach((link) => {
-      if (channelUrl) link.href = channelUrl;
-      else {
-        link.removeAttribute("target");
-        link.removeAttribute("rel");
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          alert("The church's official YouTube channel link will be added soon.");
-        });
-      }
+      link.href = channelUrl || "https://youtube.com/@bereanssdachurchogembo";
     });
     document.querySelectorAll("[data-youtube-live]").forEach((link) => {
-      if (channelUrl) link.href = `${channelUrl.replace(/\/$/, "")}/live`;
-      else {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          document.querySelector("#live")?.scrollIntoView({ behavior: "smooth" });
-        });
-      }
+      link.href = `${(channelUrl || "https://youtube.com/@bereanssdachurchogembo").replace(/\/$/, "")}/live`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
     });
 
     const liveFrame = document.querySelector("[data-live-frame] iframe");
@@ -179,6 +184,39 @@
     });
   }
 
+  function renderEvents() {
+    const list = document.querySelector("[data-event-list]");
+    if (!list || !Array.isArray(config.events) || !config.events.length) return;
+    const cards = [];
+    config.events.forEach((event) => {
+      if (!event.title || !event.date || !event.description) return;
+      const article = document.createElement("article");
+      article.className = "event-card event-card--with-image";
+      if (event.image) {
+        const image = document.createElement("img");
+        image.className = "event-card__image";
+        image.src = event.image;
+        image.alt = event.imageAlt || "";
+        image.loading = "lazy";
+        article.append(image);
+      }
+      const body = document.createElement("div");
+      body.className = "event-card__body";
+      const date = document.createElement("time");
+      date.className = "event-card__date";
+      date.textContent = event.date;
+      if (event.dateTime) date.dateTime = event.dateTime;
+      const title = document.createElement("h3");
+      title.textContent = event.title;
+      const description = document.createElement("p");
+      description.textContent = event.description;
+      body.append(date, title, description);
+      article.append(body);
+      cards.push(article);
+    });
+    if (cards.length) list.replaceChildren(...cards);
+  }
+
   function setupForms() {
     document.querySelectorAll("[data-hosted-form]").forEach((form) => {
       form.addEventListener("submit", async (event) => {
@@ -188,8 +226,10 @@
         const endpoint = config.forms?.[kind === "prayer" ? "prayerEndpoint" : "contactEndpoint"];
         if (!form.reportValidity()) return;
         if (form.querySelector('[name="_gotcha"]').value) return;
-        if (!endpoint || !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) {
-          status.textContent = "This form is not configured yet. Please contact the church directly once official contact details are available.";
+          if (!endpoint || !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint)) {
+            status.textContent = kind === "prayer"
+              ? "The private prayer form is not connected yet. Please email the church to share a request privately."
+              : "This contact form is not connected yet. Please email the church using the address on this page.";
           status.classList.add("form-status--error");
           return;
         }
@@ -224,5 +264,6 @@
   createFooter();
   applyChurchDetails();
   renderSermons();
+  renderEvents();
   setupForms();
 })();

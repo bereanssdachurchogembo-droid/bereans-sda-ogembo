@@ -3,22 +3,23 @@ window.CHURCH_CONFIG = {
   location: "Ogembo, Kenya",
   contact: {
     phone: "",
-    email: "",
+    email: "bereanssdachurchogembo@gmail.com",
     whatsapp: ""
   },
   mapsQuery: "Ogembo, Kenya",
   services: {
-    sabbathSchool: "Time to be confirmed",
-    worship: "Time to be confirmed",
-    midweek: "Time to be confirmed"
+    sabbathSchool: "Every Saturday at 8:00 AM",
+    worship: "Every Saturday at 10:00 AM",
+    midweek: "Every Wednesday from 8:00 PM to 9:00 PM"
   },
   youtube: {
     channelId: "",
-    channelUrl: ""
+    channelUrl: "https://youtube.com/@bereanssdachurchogembo"
   },
   forms: {
     contactEndpoint: "",
     prayerEndpoint: ""
   },
+  events: [],
   sermons: []
 };

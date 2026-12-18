@@ -31,16 +31,16 @@ Then visit `http://localhost:8000`.
 
 Edit `js/config.js` and replace values only after they have been confirmed by church leadership:
 
-1. Add the official `contact.phone`, `contact.email` and WhatsApp number (international digits only, without `+`).
-2. Set `services.sabbathSchool`, `services.worship` and `services.midweek` to the current approved service times.
-3. Set `youtube.channelId` to the channel's YouTube channel ID (not the display name) and `youtube.channelUrl` to its official channel URL. The live player uses YouTube's privacy-enhanced embed domain.
+1. `contact.email` is set to the official address, `bereanssdachurchogembo@gmail.com`. Add `contact.phone` and `contact.whatsapp` only after the church provides its official number (international digits only for WhatsApp, without `+`).
+2. The confirmed services are stored in `services.sabbathSchool`, `services.worship` and `services.midweek`; update these shared values when the schedule changes.
+3. `youtube.channelUrl` is set to `https://youtube.com/@bereanssdachurchogembo`. The channel ID could not be verified from this environment, so `youtube.channelId` intentionally remains empty and no livestream embed is loaded. Once confirmed from the official YouTube channel page, set the actual channel ID (not the handle); the live player uses YouTube's privacy-enhanced embed domain and does not imply a stream is active.
 4. Add approved sermon records to `sermons`, each with `title`, `date` and YouTube `videoId`.
-5. Add confirmed event dates and descriptions to `events.html`; do not publish unverified event details.
-6. Replace sample gallery and profile photos with church-approved images. Obtain permission before publishing identifiable people, especially children.
+5. Add confirmed event records to `events` with `title`, `date`, `description` and optional approved photo fields (`image`, `imageAlt`, `dateTime`). The public page remains in its empty state until verified events are entered.
+6. Replace the gallery and pastor photo placeholders with church-approved images. No stock images are used to represent the congregation. Obtain permission before publishing identifiable people, especially children.
 7. Add verified M-PESA and bank details to `giving.html`. Never request or store an M-PESA PIN or OTP.
 8. Replace the history placeholder in `about.html` with facts verified by church leadership.
 
-The website uses stock photography as layout imagery, not as a claim that the pictured people or buildings belong to the congregation. Replace it with approved church photographs for launch.
+The website uses original CSS artwork and explicit image placeholders until approved church photography is supplied. No stock photos are presented as images of the congregation.
 
 ## Secure forms and privacy
 
@@ -60,10 +60,10 @@ For a self-hosted alternative, replace the Formspree submission handler with a s
 1. Push this project to the `bereans-sda-ogembo` repository.
 2. In GitHub, open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. Wait for the Pages deployment to finish. The site will be available at `https://OWNER.github.io/bereans-sda-ogembo/`.
+4. Wait for the Pages deployment to finish. The site is published at `https://bereanssdachurchogembo-droid.github.io/bereans-sda-ogembo/`.
 5. Test every page, link, form, map and mobile menu on the published URL. If using a custom domain, configure it in Pages and add the DNS records GitHub provides.
 
-The included `.nojekyll` file keeps GitHub Pages from applying Jekyll processing. External Google Fonts, Unsplash images, Google Maps and YouTube integrations require an internet connection.
+The included `.nojekyll` file keeps GitHub Pages from applying Jekyll processing. Google Maps and YouTube integrations require an internet connection; the site's typography uses local system fallbacks.
 
 ## Editing and administration
 
