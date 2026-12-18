@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Bereans SDA Church Ogembo emblem</title>
+  <circle cx="32" cy="32" r="30" fill="#10263e"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#d8b367" stroke-width="1.5"/>
+  <path d="M32 13v17m-6-11h12" fill="none" stroke="#d8b367" stroke-linecap="round" stroke-width="2.2"/>
+  <path d="M32 18c-5.8 4.7-5 10.1 0 14.1 5-4 5.8-9.4 0-14.1Z" fill="#d8b367"/>
+  <path d="M16 36c5.8-3.1 11.1-1.6 16 2.2 4.9-3.8 10.2-5.3 16-2.2v12.4c-6.1-2.5-11.2-1.5-16 2-4.8-3.5-9.9-4.5-16-2V36Z" fill="#fff"/>
+  <path d="M32 38.2v12M20.2 40v5.5m23.6-5.5v5.5" fill="none" stroke="#10263e" stroke-linecap="round" stroke-width="1.5"/>
+  <path d="M12.5 31.5h2.3m34.4 0h2.3" stroke="#d8b367" stroke-linecap="round" stroke-width="1.7"/>
+</svg>
